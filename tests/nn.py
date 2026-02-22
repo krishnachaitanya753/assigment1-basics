@@ -239,15 +239,6 @@ class AdamW(torch.optim.Optimizer):
         eps: float = 1e-8,
         weight_decay: float = 0.0,
     ):
-        if lr < 0:
-            raise ValueError(f"Invalid learning rate: {lr}")
-        if eps < 0:
-            raise ValueError(f"Invalid epsilon value: {eps}")
-        if not 0 <= betas[0] < 1:
-            raise ValueError(f"Invalid beta1: {betas[0]}")
-        if not 0 <= betas[1] < 1:
-            raise ValueError(f"Invalid beta2: {betas[1]}")
-
         defaults = dict(
             lr=lr,
             betas=betas,
@@ -307,5 +298,3 @@ class AdamW(torch.optim.Optimizer):
                     p.addcdiv_(m_hat, v_hat.sqrt().add_(eps), value=-lr)
 
         return loss
-
-    
